@@ -232,6 +232,27 @@ using (AdoHelper db = new AdoHelper(connectionString))
 ```
 # ToolsPack.Thread
 
+
+## ThrottledLoader0
+
+Inspire from the [Throttling technique](https://codeburst.io/throttling-and-debouncing-in-javascript-b01cad5c8edf) in the javascripts world.
+
+Problem it try to solve
+
+```CSharp
+//A generic loader with zero argument
+public delegate T Loader0<T>();
+
+Loader0<int> lo = () => { read_database; return i; }
+
+var result = lo(); // read_database every call
+for (1..10000) { result = lo(); }  //BAD: call read_database 10000 times
+
+ThrottledLoader0<int> tlo = new ThrottledLoader0<int>(lo, 500); //0.5s
+var result = tlo.GetValue(); // read_database (at most once every 0.5s)
+for (1..10000) { result = tlo.GetValue(); }  //GOOD: read_database only once every 0.5s
+```
+
 ## TimedLock
 
 https://github.com/Haacked/TimedLock
