@@ -253,6 +253,10 @@ var result = tlo.GetValue(); // read_database (at most once every 0.5s)
 for (1..10000) { result = tlo.GetValue(); }  //GOOD: read_database only once every 0.5s
 ```
 
+* `Loader0<T>()` is a function which take zero argument (no input) and return an object `T`.
+* `ThrottledLoader0` is a decorator of the `Loader0`. It caches the last output of the `Loader0`. The cached value expired after 0.5s (in the example). Each time we ask for the output of the function `Loader0`, the `ThrottledLoader0` will return the cached value if it is not expired, otherwise it will re-compute the output value by invoking the `Loader0` again.
+* `ThrottledLoader0` add the throttling effect on the function `Loader0` so that if you call this function 10000 times (to get the `T` output), you will only get the cached value in the decorator. The real function `Loader0` will be called only once every 0.5s
+
 ## TimedLock
 
 https://github.com/Haacked/TimedLock
